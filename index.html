@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tienda</title>
+    <style>
+body {
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.ticket {
+  width: 220px;
+  background: white;
+}
+
+.ticket h2,
+.ticket p,
+.ticket h3 {
+  text-align: center;
+  margin: 5px 0;
+}
+
+hr {
+  border: 1px dashed black;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.form {
+  width: 200px;
+}
+
+input {
+  width: 100%;
+  margin: 5px 0;
+}
+
+
+
+
+    </style>
+
+<script>
+let total = 0;
+
+// Fecha automática
+function obtenerFecha() {
+  let hoy = new Date();
+  return hoy.toLocaleString();
+}
+
+document.getElementById("fecha").textContent = obtenerFecha();
+
+function agregarProducto() {
+  let nombre = document.getElementById("nombre").value;
+  let precio = parseFloat(document.getElementById("precio").value);
+  let cantidad = parseInt(document.getElementById("cantidad").value);
+
+  if (!nombre || isNaN(precio) || isNaN(cantidad)) {
+    alert("Completa todos los campos");
+    return;
+  }
+
+  let subtotal = precio * cantidad;
+  total += subtotal;
+
+  let lista = document.getElementById("lista");
+
+  lista.innerHTML += `
+    <div class="item">
+      <span>${nombre} x${cantidad}</span>
+      <span>RD$ ${subtotal}</span>
+    </div>
+  `;
+
+  document.getElementById("total").textContent = total.toFixed(2);
+
+  // limpiar
+  document.getElementById("nombre").value = "";
+  document.getElementById("precio").value = "";
+  document.getElementById("cantidad").value = "";
+}
+
+// imprimir solo el ticket
+function imprimir() {
+  let contenido = document.querySelector(".ticket").innerHTML;
+  let ventana = window.open("", "", "width=300,height=600");
+
+  ventana.document.write(`
+    <html>
+      <head>
+        <style>
+          body { font-family: monospace; }
+          .item { display:flex; justify-content: space-between; }
+          hr { border:1px dashed black; }
+          h2, p, h3 { text-align:center; margin:5px; }
+        </style>
+      </head>
+      <body>
+        ${contenido}
+      </body>
+    </html>
+  `);
+
+  ventana.document.close();
+  ventana.print();
+} 
+
+
+
+</script>    
+</head>
+<body>
+    <div class="ticket">
+
+        <h2>supermercados MARTIN</h2>
+        <p>tel.:809-797-8964</p>
+        <p>RNC: 123456789</p>
+        <p>usuaria o usuario</p>
+        <p id="fecha"></p>
+      
+        <hr>
+      
+        <div id="lista"></div>
+      
+    <hr>
+
+
+
+
+     
+
+        <h3>Total: RD$ <span id="total">0.00</span></h3>
+      
+        <p>¡Gracias por su compra!</p>
+        
+      
+    <button onclick="imprimir()">Imprimir</button>
+        
+      
+    </div>
+      
+      <hr>
+      
+      <!-- FORMULARIO -->
+      <div class="form">
+        <input type="text" id="nombre" placeholder="Producto">
+        <input type="number" id="precio" placeholder="Precio">
+        <input type="number" id="cantidad" placeholder="Cantidad">
+      
+        <button onclick="agregarProducto()">Agregar</button>
+      </div>
+
+
+
+
+    
+</body>
+</html>
